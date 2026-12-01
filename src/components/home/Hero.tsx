@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { HeroSlides } from "@/components/home/HeroSlides";
 import { Navbar } from "@/components/layout/Navbar";
 import { FeaturedPlotCard } from "@/components/home/FeaturedPlotCard";
 import { FeaturedControls } from "@/components/home/FeaturedControls";
@@ -26,15 +26,8 @@ export function Hero() {
       aria-label="Kelly's Real Estate hero"
       className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between"
     >
-      {/* Full-bleed hero background image */}
-      <Image
-        src="/images/project/plots-bg.jpeg"
-        alt="Aerial view of surveyed land plots with paved access roads and green surroundings"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[center_38%] z-0"
-      />
+      {/* Full-bleed crossfading slideshow of plot / open-land backgrounds */}
+      <HeroSlides />
 
       {/* Subtle top and bottom dark gradient overlays for text legibility */}
       <div
