@@ -22,8 +22,8 @@ export const discover = {
   cta: { label: "Browse All Plots", href: "/plots" },
   reviewsHref: "/#reviews",
   building: {
-    src: "/images/discover/building.jpg",
-    alt: "Modern multi-storey residential architecture rising behind the land discovery steps",
+    src: "/images/discover/land-showcase.jpg",
+    alt: "Aerial view of green surveyed land plots with marked boundaries",
   },
   avatars: [
     {

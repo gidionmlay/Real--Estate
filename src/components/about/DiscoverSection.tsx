@@ -131,7 +131,7 @@ export function DiscoverSection() {
                     fill
                     sizes="(min-width: 1024px) 52vw, 92vw"
                     onError={() => setBuildingError(true)}
-                    className="object-cover object-top"
+                    className="object-cover object-center"
                   />
                 ) : (
                   <div
