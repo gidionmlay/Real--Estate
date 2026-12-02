@@ -51,6 +51,7 @@ const VALID_SORTS = new Set<PlotSortOption>([
   "price-asc",
   "price-desc",
   "size-desc",
+  "distance-asc",
 ]);
 
 /**
@@ -139,6 +140,8 @@ export function filterPlots(plots: Plot[], filters: PlotFilters): Plot[] {
         return b.price - a.price;
       case "size-desc":
         return b.sizeSqm - a.sizeSqm;
+      case "distance-asc":
+        return (a.distanceToTownKm ?? 999) - (b.distanceToTownKm ?? 999);
       case "newest":
       default:
         return (

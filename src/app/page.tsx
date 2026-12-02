@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/home/Hero";
+import { FeaturedProjectsStrip } from "@/components/home/FeaturedProjectsStrip";
 import { PlotsSection } from "@/components/plots/PlotsSection";
 import { DiscoverSection } from "@/components/about/DiscoverSection";
 import { ProjectSection } from "@/components/project/ProjectSection";
@@ -12,6 +14,9 @@ export default async function HomePage() {
   return (
     <main>
       <Hero />
+      <Suspense fallback={null}>
+        <FeaturedProjectsStrip />
+      </Suspense>
       <PlotsSection
         plots={plots}
         heading="Featured plots in Tanzania"

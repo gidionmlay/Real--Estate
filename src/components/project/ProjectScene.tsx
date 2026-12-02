@@ -9,7 +9,15 @@ import {
   useState,
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { CameraControls, Html, Line, useGLTF, useProgress } from "@react-three/drei";
+import {
+  CameraControls,
+  ContactShadows,
+  Html,
+  Line,
+  Sky,
+  useGLTF,
+  useProgress,
+} from "@react-three/drei";
 import type CameraControlsImpl from "camera-controls";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
@@ -271,24 +279,28 @@ function AccessRoad() {
 }
 
 /**
- * Stylized acacia/savanna trees for scale and context.
+ * Realistic multi-canopy acacia/savanna trees for natural architectural scale.
  */
 function StylizedTrees() {
   return (
     <group>
       {TREE_POSITIONS.map(({ pos, scale }, idx) => (
         <group key={idx} position={pos} scale={scale}>
-          <mesh position={[0, 1.3, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.18, 0.28, 2.6, 8]} />
-            <meshStandardMaterial color="#6e4f3a" roughness={0.9} />
+          <mesh position={[0, 1.35, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.14, 0.25, 2.7, 10]} />
+            <meshStandardMaterial color="#5c4230" roughness={0.92} />
           </mesh>
-          <mesh position={[0, 3.0, 0]} castShadow receiveShadow>
-            <coneGeometry args={[1.6, 1.9, 8]} />
-            <meshStandardMaterial color="#4b7043" roughness={0.85} flatShading />
+          <mesh position={[0, 3.05, 0]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[1.35, 1]} />
+            <meshStandardMaterial color="#3f6a3a" roughness={0.86} />
           </mesh>
-          <mesh position={[0.25, 3.9, -0.15]} castShadow receiveShadow>
-            <coneGeometry args={[1.15, 1.4, 8]} />
-            <meshStandardMaterial color="#587e4e" roughness={0.85} flatShading />
+          <mesh position={[0.65, 2.75, 0.35]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[0.95, 1]} />
+            <meshStandardMaterial color="#4c7a44" roughness={0.86} />
+          </mesh>
+          <mesh position={[-0.55, 3.45, -0.25]} castShadow receiveShadow>
+            <dodecahedronGeometry args={[0.92, 1]} />
+            <meshStandardMaterial color="#55864c" roughness={0.86} />
           </mesh>
         </group>
       ))}
@@ -544,33 +556,40 @@ export function ProjectScene({
   return (
     <div className="relative h-full w-full">
       <Canvas
-        shadows
-        dpr={[1, 1.5]}
+        shadows={{ type: THREE.PCFSoftShadowMap }}
+        dpr={[1, 1.75]}
         frameloop={isInView ? "always" : "demand"}
-        camera={{ fov: 42, near: 0.5, far: 220, position: [26, 20, 32] }}
+        camera={{ fov: 42, near: 0.5, far: 240, position: [26, 20, 32] }}
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
+          toneMappingExposure: 1.04,
         }}
         aria-hidden="true"
       >
         <color attach="background" args={["#dce9f2"]} />
-        <fog attach="fog" args={["#dce9f2", 58, 125]} />
+        <Sky
+          distance={450000}
+          sunPosition={[28, 34, 24]}
+          turbidity={4.2}
+          rayleigh={1.3}
+        />
+        <fog attach="fog" args={["#dce9f2", 62, 135]} />
 
-        <hemisphereLight args={["#eaf3fa", "#8c6d53", 0.95]} />
+        <hemisphereLight args={["#f2f8ff", "#7b6650", 0.92]} />
         <directionalLight
           position={[28, 38, 24]}
-          intensity={1.75}
+          color="#fff6e8"
+          intensity={1.95}
           castShadow
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={[2048, 2048]}
           shadow-camera-near={5}
-          shadow-camera-far={100}
-          shadow-camera-left={-30}
-          shadow-camera-right={30}
-          shadow-camera-top={30}
-          shadow-camera-bottom={-30}
-          shadow-bias={-0.0005}
+          shadow-camera-far={110}
+          shadow-camera-left={-32}
+          shadow-camera-right={32}
+          shadow-camera-top={32}
+          shadow-camera-bottom={-32}
+          shadow-bias={-0.0004}
         />
 
         <ProgressReporter onProgressChange={onProgressChange} />
@@ -581,6 +600,13 @@ export function ProjectScene({
         <AccessRoad />
         <StylizedTrees />
         <WaterPointMarker />
+        <ContactShadows
+          position={[0, 0.04, 0]}
+          opacity={0.42}
+          scale={52}
+          blur={2.2}
+          far={18}
+        />
 
         <Suspense fallback={null}>
           <VillaModel />

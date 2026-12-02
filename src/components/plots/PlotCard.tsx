@@ -96,8 +96,8 @@ export function PlotCard({ plot }: PlotCardProps) {
         />
 
         {/* Bottom row: 3 plot stats on left, compact TZS price on right */}
-        <div className="mt-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] text-ink-muted min-w-0">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-muted min-w-0">
             <span
               title={`Plot size: ${areaLabel}`}
               aria-label={`Plot size: ${areaLabel}`}

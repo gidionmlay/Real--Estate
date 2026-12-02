@@ -18,7 +18,8 @@ export type PlotSortOption =
   | "newest"
   | "price-asc"
   | "price-desc"
-  | "size-desc";
+  | "size-desc"
+  | "distance-asc";
 
 export type Plot = {
   id: string;

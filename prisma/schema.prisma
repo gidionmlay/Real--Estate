@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Seller {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  companyName  String
+  phone        String
+  whatsapp     String
+  role         String       @default("seller") // "seller" | "admin"
+  verified     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  projects     Project[]
+  quotes       BuyerQuote[]
+}
+
+model Project {
+  id                   String        @id @default(cuid())
+  slug                 String        @unique
+  sellerId             String
+  seller               Seller        @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  name                 String        // e.g. "Kiseriani 2Km Project"
+  tagline              String        @default("")
+  description          String
+  region               String        // e.g. "Arusha", "Kajiado", "Dar es Salaam"
+  area                 String        // e.g. "Kiseriani", "Njiro"
+  distanceToMainRoadKm Float         @default(2)
+  roadAccess           String        @default("murram") // "tarmac" | "murram" | "footpath"
+  titleDeed            String        @default("title-deed") // "title-deed" | "customary" | "village"
+  listing              String        @default("sale") // "sale" | "rent"
+
+  lat                  Float
+  lng                  Float
+  masterBoundaryJson   String?       // JSON: [lat, lng][] polygon for geospatial map
+  totalAreaSqm         Int           @default(3200)
+  allowedPlotSizesJson String        @default("[400,800]") // JSON: number[]
+
+  // Area pricing & budget configuration
+  currency             String        @default("TZS") // "TZS" | "KES" | "USD"
+  pricePerSqm          Int           @default(35000)
+  surveyFee            Int           @default(1500000)
+  installmentMonths    Int           @default(12)
+  depositPercent       Int           @default(30)
+  budgetTiersJson      String        @default("[]") // JSON: ArchitecturalBudgetTier[]
+
+  featuresJson         String        @default("[]") // JSON: string[]
+  coverImage           String        @default("/images/hero.jpg")
+  imagesJson           String        @default("[]") // JSON: ProjectImageItem[]
+  status               String        @default("published") // "published" | "draft"
+
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  plots                ProjectPlot[]
+  quotes               BuyerQuote[]
+
+  @@index([sellerId])
+  @@index([status])
+}
+
+model ProjectPlot {
+  id             String       @id @default(cuid())
+  projectId      String
+  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  plotCode       String       // e.g. "KSR-01"
+  sizeSqm        Int          // e.g. 400, 800
+  widthM         Float?
+  lengthM        Float?
+  price          Int          // Total price in project currency
+  status         String       @default("available") // "available" | "reserved" | "sold"
+  listing        String       @default("sale") // "sale" | "rent"
+  lat            Float?
+  lng            Float?
+  polygonJson    String?      // JSON: [lat, lng][]
+  recommendedUse String       @default("Residential family home or rental units")
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  quotes         BuyerQuote[]
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model BuyerQuote {
+  id                 String       @id @default(cuid())
+  projectId          String
+  project            Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  plotId             String?
+  plot               ProjectPlot? @relation(fields: [plotId], references: [id], onDelete: SetNull)
+  sellerId           String
+  seller             Seller       @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  buyerName          String
+  buyerPhone         String
+  buyerEmail         String?
+  selectedSizeSqm    Int
+  paymentPlan        String       @default("cash") // "cash" | "installment"
+  selectedBuildTier  String?      // Optional architectural build tier name
+  landTotal          Int
+  feesTotal          Int
+  estimatedBuildCost Int?
+  grandTotal         Int
+  currency           String       @default("TZS")
+  notes              String?
+  status             String       @default("new") // "new" | "contacted" | "site-visit" | "closed"
+
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  @@index([sellerId])
+  @@index([projectId])
+}

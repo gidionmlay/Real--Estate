@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Instrument_Serif, Inter } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { AgenticAdvisorWidget } from "@/components/ai/AgenticAdvisorWidget";
 import "./globals.css";
 
 const inter = Inter({
@@ -35,7 +38,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans flex flex-col">
+        <div className="flex-1">{children}</div>
+        <Suspense fallback={null}>
+          <Footer />
+          <AgenticAdvisorWidget />
+        </Suspense>
+      </body>
     </html>
   );
 }

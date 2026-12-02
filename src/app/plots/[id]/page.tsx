@@ -12,6 +12,7 @@ import { PlotFeatures } from "@/components/plot-detail/PlotFeatures";
 import { PlotGallery } from "@/components/plot-detail/PlotGallery";
 import { PlotHeader } from "@/components/plot-detail/PlotHeader";
 import { PlotMap } from "@/components/plot-detail/PlotMap";
+import { PlotArchitectureStudio } from "@/components/visualizer/PlotArchitectureStudio";
 import { SectionReveal } from "@/components/plot-detail/SectionReveal";
 import { SimilarPlots } from "@/components/plot-detail/SimilarPlots";
 import { BROKERS, getBrokerById } from "@/data/brokers";
@@ -122,12 +123,10 @@ export default async function PlotDetailPage({
         }}
       />
 
-      {/* Solid dark navy navbar variant (no hero image behind it) */}
-      <div className="bg-brand-navy pb-6">
-        <Navbar />
-      </div>
+      {/* Smart sticky / hide-on-scroll-down navbar */}
+      <Navbar />
 
-      <main className="mx-auto w-full max-w-[var(--spacing-container-max)] px-6 pt-10 pb-28 md:px-10 lg:pb-20">
+      <main className="mx-auto w-full max-w-[var(--spacing-container-max)] px-5 sm:px-6 pt-8 pb-28 md:px-10 lg:pb-20">
         {/* 1. Breadcrumbs */}
         <Breadcrumbs region={plot.region} title={plot.title} />
 
@@ -159,12 +158,21 @@ export default async function PlotDetailPage({
               </SectionReveal>
             )}
 
+            <SectionReveal className="py-8">
+              <PlotArchitectureStudio
+                plotLabel={`${plot.area}, ${plot.region}`}
+                initialSizeSqm={plot.sizeSqm}
+                plotType={plot.type}
+              />
+            </SectionReveal>
+
             <SectionReveal>
               <PlotMap
                 lat={plot.lat}
                 lng={plot.lng}
                 area={plot.area}
                 region={plot.region}
+                sizeSqm={plot.sizeSqm}
               />
             </SectionReveal>
 

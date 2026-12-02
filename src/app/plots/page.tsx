@@ -14,9 +14,7 @@ export default async function PlotsPage() {
 
   return (
     <div className="min-h-screen bg-surface-section">
-      <div className="bg-brand-navy pb-6">
-        <Navbar />
-      </div>
+      <Navbar />
       <main>
         <PlotsSection
           plots={plots}

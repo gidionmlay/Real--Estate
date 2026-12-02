@@ -94,7 +94,7 @@ export function PlotFacts({ plot }: PlotFactsProps) {
               id="title-deed-tooltip"
               role="tooltip"
               hidden={!tooltipOpen}
-              className="absolute right-0 bottom-full z-20 mb-2 w-64 rounded-[12px] bg-brand-navy p-3 text-[12.5px] leading-relaxed text-hero-text shadow-lg"
+              className="absolute left-0 sm:left-auto sm:right-0 bottom-full z-20 mb-2 w-[min(240px,78vw)] rounded-[12px] bg-brand-navy p-3 text-[12.5px] leading-relaxed text-hero-text shadow-lg"
             >
               {deedExplanation}
             </div>

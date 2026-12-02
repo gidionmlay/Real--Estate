@@ -1,8 +1,9 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { SlidersHorizontal } from "lucide-react";
+import { LayoutGrid, Map as MapIcon, SlidersHorizontal } from "lucide-react";
 import type { Plot, PlotFilters, PlotType } from "@/types/plot";
 import {
   countActiveFilters,
@@ -17,6 +18,16 @@ import { PlotsGrid } from "@/components/plots/PlotsGrid";
 import { MobileFiltersDrawer } from "@/components/plots/MobileFiltersDrawer";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+
+const DynamicCatalogMap = dynamic(
+  () => import("@/components/plots/PlotsCatalogMapInner"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[430px] sm:h-[520px] w-full animate-pulse rounded-[22px] bg-white/70" />
+    ),
+  }
+);
 
 export type PlotsSectionProps = {
   plots: Plot[];
@@ -39,6 +50,7 @@ function PlotsSectionInner({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [viewLayout, setViewLayout] = useState<"grid" | "map">("grid");
 
   const searchParamsKey = searchParams.toString();
   const urlFilters = useMemo(
@@ -137,7 +149,7 @@ function PlotsSectionInner({
         {/* Two-column layout on desktop (>=1024px) */}
         <div className="mt-10 lg:mt-12 flex flex-col lg:flex-row lg:items-start lg:gap-8">
           {/* Desktop sticky sidebar (280px) */}
-          <div className="hidden lg:block lg:w-[280px] lg:shrink-0 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1 plots-scroll-area">
+          <div className="hidden lg:block lg:w-[280px] lg:shrink-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 plots-scroll-area">
             <FiltersSidebar
               filters={filters}
               typeCounts={typeCounts}
@@ -149,8 +161,8 @@ function PlotsSectionInner({
 
           {/* Right column: toolbar + independently scrollable plot cards + optional View All Plots CTA */}
           <div className="min-w-0 flex-1">
-            {/* Result count & mobile Filters trigger */}
-            <div className="mb-4 flex items-center justify-between gap-3">
+            {/* Result count, Grid/Map toggle & mobile Filters trigger */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <p
                 aria-live="polite"
                 className="text-[13px] font-medium text-ink-muted"
@@ -162,26 +174,57 @@ function PlotsSectionInner({
                     }`}
               </p>
 
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(true)}
-                className="inline-flex lg:hidden items-center gap-2 rounded-[var(--radius-button)] border border-black/10 bg-surface-white px-3.5 py-2 text-[13px] font-medium text-brand-navy shadow-xs hover:bg-white/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span>Filters</span>
-                {activeFilterCount > 0 && (
-                  <Badge variant="count">{activeFilterCount}</Badge>
-                )}
-              </button>
+              <div className="flex items-center gap-2">
+                {/* Grid / Satellite Map Switcher */}
+                <div className="inline-flex rounded-full bg-surface-white p-1 ring-1 ring-black/[0.08]">
+                  <button
+                    type="button"
+                    onClick={() => setViewLayout("grid")}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer ${
+                      viewLayout === "grid"
+                        ? "bg-brand-navy text-white"
+                        : "text-ink-slate hover:text-brand-navy"
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Cards</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewLayout("map")}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer ${
+                      viewLayout === "map"
+                        ? "bg-brand-navy text-white"
+                        : "text-ink-slate hover:text-brand-navy"
+                    }`}
+                  >
+                    <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Satellite Map</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(true)}
+                  className="inline-flex lg:hidden min-h-[38px] items-center gap-2 rounded-full border border-black/10 bg-surface-white px-3.5 py-1.5 text-[12.5px] font-semibold text-brand-navy shadow-xs hover:bg-white/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <Badge variant="count">{activeFilterCount}</Badge>
+                  )}
+                </button>
+              </div>
             </div>
 
-            {/* Independently scrollable plot cards viewport on desktop */}
-            <div
-              aria-label="Property plots list"
-              className="lg:max-h-[calc(100vh-11rem)] lg:overflow-y-auto lg:pr-2 lg:pb-2 scroll-smooth plots-scroll-area"
-            >
-              <PlotsGrid plots={displayedPlots} onClearFilters={clearFilters} />
-            </div>
+            {/* Plot Cards Grid or Interactive Satellite Catalog Map */}
+            {viewLayout === "map" ? (
+              <DynamicCatalogMap plots={displayedPlots} />
+            ) : (
+              <div aria-label="Property plots list">
+                <PlotsGrid plots={displayedPlots} onClearFilters={clearFilters} />
+              </div>
+            )}
 
             {showViewAllButton && (
               <div className="mt-8 flex justify-center">

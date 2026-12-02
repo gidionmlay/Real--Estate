@@ -61,6 +61,7 @@ const FEATURE_OPTIONS: { value: PlotFilterFeature; label: string }[] = [
 
 const SORT_OPTIONS: { value: PlotSortOption; label: string }[] = [
   { value: "newest", label: "Newest" },
+  { value: "distance-asc", label: "Closest to town & services" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
   { value: "size-desc", label: "Size: large to small" },
