@@ -19,6 +19,23 @@ export function buildWhatsAppUrl(broker: Broker, plot: Plot): string {
 }
 
 /**
+ * Builds a prefilled WhatsApp quote URL for an estate project plot size.
+ */
+export function buildProjectQuoteWhatsAppUrl(
+  whatsapp: string,
+  params: {
+    size: number;
+    projectName: string;
+    location: string;
+    price: string;
+  }
+): string {
+  const digits = normalizeWhatsAppNumber(whatsapp);
+  const message = `Hello, I'd like a quote for the ${params.size} m² plot at "${params.projectName}" (${params.location}), ${params.price}. Is it available?`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+/**
  * Builds a tel: link from an E.164 phone string.
  */
 export function buildTelUrl(phone: string): string {

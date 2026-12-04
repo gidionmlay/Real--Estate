@@ -36,21 +36,21 @@ function AvatarItem({
           ? 0
           : cfg.baseDelay + index * cfg.stagger,
       }}
-      className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#CBD5E1] ring-2 ring-surface-white shadow-xs will-change-transform"
+      className="relative inline-flex size-10 aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#CBD5E1] ring-2 ring-white shadow-xs will-change-transform"
     >
       {!imageError ? (
         <Image
           src={avatar.src}
           alt={avatar.alt}
           fill
-          sizes="36px"
+          sizes="40px"
           onError={() => setImageError(true)}
           className="object-cover"
         />
       ) : (
         <span
           aria-label={avatar.alt}
-          className="text-[11px] font-semibold text-brand-navy"
+          className="flex h-full w-full items-center justify-center text-[12px] font-semibold text-brand-navy"
         >
           {avatar.initials}
         </span>
@@ -67,7 +67,7 @@ export function AvatarStack({ avatars, href }: AvatarStackProps) {
     <Link
       href={href}
       aria-label="Read buyer and seller reviews"
-      className="inline-flex items-center -space-x-2.5 rounded-full transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy"
+      className="inline-flex items-center -space-x-2 rounded-full transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy"
     >
       {avatars.map((avatar, index) => (
         <AvatarItem key={avatar.src} avatar={avatar} index={index} />

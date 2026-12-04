@@ -20,13 +20,18 @@ export const DISCOVER_VIEWPORT = {
 } as const;
 
 export const DISCOVER_MOTION = {
-  /** Giant "Ardhi" watermark vertical parallax and entry fade */
+  /** Full-bleed aerial photo parallax */
+  background: {
+    yRangeDesktop: ["-5%", "5%"] as [string, string],
+  },
+
+  /** Giant brand watermark vertical parallax and entry fade */
   watermark: {
     yRangeDesktop: [-60, 60] as [number, number],
     yRangeMobile: [-18, 18] as [number, number],
     opacityInputRange: [0, 0.22, 1] as [number, number, number],
-    opacityOutputRange: [0, 0.45, 0.45] as [number, number, number],
-    finalOpacity: 0.45,
+    opacityOutputRange: [0, 0.38, 0.38] as [number, number, number],
+    finalOpacity: 0.38,
   },
 
   /** Centered "About" + "Discover" header reveal */
@@ -158,5 +163,29 @@ export const PLOT_DETAIL_MOTION = {
     duration: 0.28,
     ease: MOTION_EASE_OUT,
   },
+} as const;
+
+/**
+ * Motion configuration for the Estate Projects section on the home page.
+ * Animates only transform and opacity and respects prefers-reduced-motion.
+ */
+export const ESTATE_PROJECTS_MOTION = {
+  reveal: {
+    initialY: 32,
+    duration: 0.55,
+    stagger: 0.12,
+    ease: MOTION_EASE_OUT,
+    viewport: {
+      once: true,
+      amount: 0.2,
+    } as const,
+  },
+
+  chipPill: {
+    duration: 0.25,
+    ease: MOTION_EASE_OUT,
+  } satisfies Transition,
+
+  priceCountUpDurationMs: 500,
 } as const;
 

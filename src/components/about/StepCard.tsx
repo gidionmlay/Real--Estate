@@ -5,8 +5,6 @@ import Image from "next/image";
 import {
   motion,
   useReducedMotion,
-  useTransform,
-  type MotionValue,
 } from "motion/react";
 import { Compass } from "lucide-react";
 import type { DiscoverStep } from "@/data/discover";
@@ -15,46 +13,18 @@ import { DISCOVER_MOTION, DISCOVER_VIEWPORT } from "@/lib/motion";
 type StepCardProps = {
   step: DiscoverStep;
   index: number;
-  total: number;
-  stackScrollProgress: MotionValue<number>;
 };
 
 /**
- * Dark navy numbered step card with Stack Scroll Reveal:
- * each card pins at an incremental sticky offset on desktop while earlier cards
- * gently scale back as subsequent cards stack over them.
+ * Dark navy numbered step card with a consistent reveal and photo-backed shadow.
  */
-export function StepCard({
-  step,
-  index,
-  total,
-  stackScrollProgress,
-}: StepCardProps) {
+export function StepCard({ step, index }: StepCardProps) {
   const [imageError, setImageError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const cfg = DISCOVER_MOTION.stepCard;
 
-  // Earlier cards gently recede in scale as later cards stack over them
-  const cardsAbove = total - 1 - index;
-  const targetScale = 1 - cardsAbove * cfg.stackTargetScaleStep;
-  const rangeStart = index / Math.max(1, total);
-
-  const stackScale = useTransform(
-    stackScrollProgress,
-    [rangeStart, 1],
-    prefersReducedMotion || cardsAbove === 0 ? [1, 1] : [1, targetScale]
-  );
-
-  const stickyTopPx = cfg.stackBaseTopPx + index * cfg.stackStepOffsetPx;
-
   return (
-    <li
-      style={{
-        top: `${stickyTopPx}px`,
-        zIndex: 10 + index * 10,
-      }}
-      className="lg:sticky"
-    >
+    <li>
       <motion.div
         initial={
           prefersReducedMotion
@@ -72,13 +42,7 @@ export function StepCard({
           delay: prefersReducedMotion ? 0 : index * cfg.stagger,
           ease: cfg.ease,
         }}
-        style={{ scale: stackScale }}
-        whileHover={
-          prefersReducedMotion
-            ? undefined
-            : { y: cfg.hoverLiftY, transition: cfg.hoverTransition }
-        }
-        className="group rounded-[var(--radius-step-card)] bg-card-dark p-2.5 will-change-transform origin-top"
+        className="group rounded-[20px] bg-card-dark p-2.5 shadow-[0_20px_40px_-20px_rgba(15,30,46,0.45)] will-change-transform origin-top"
       >
         {/* Top 16:10 image with scale reveal + hover zoom */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-step-thumb)] bg-[#253746]">

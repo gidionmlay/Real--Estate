@@ -21,10 +21,6 @@ export const discover = {
   body: "Kelly's Real Estate connects buyers and brokers over land in Tanzania, with prices in TZS and simple next steps. Every drawn boundary and stated area is indicative, not an official survey.",
   cta: { label: "Browse All Plots", href: "/plots" },
   reviewsHref: "/#reviews",
-  building: {
-    src: "/images/discover/land-showcase.jpg",
-    alt: "Aerial view of green surveyed land plots with marked boundaries",
-  },
   avatars: [
     {
       src: "/images/discover/avatar-1.jpg",

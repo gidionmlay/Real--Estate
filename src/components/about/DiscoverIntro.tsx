@@ -30,10 +30,19 @@ export function DiscoverIntro() {
   });
 
   return (
-    <div className="flex flex-col items-start text-left">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={DISCOVER_VIEWPORT}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.7,
+        ease: DISCOVER_MOTION.intro.ease,
+      }}
+      className="discover-intro-panel flex flex-col items-start rounded-[24px] border border-white/60 bg-white/[0.55] p-8 text-left shadow-[0_20px_50px_-24px_rgba(15,30,46,0.38)] backdrop-blur-[20px] backdrop-saturate-[1.2]"
+    >
       <motion.p
         {...reveal(0)}
-        className="text-[12px] font-medium tracking-[0.01em] text-ink-slate will-change-transform"
+        className="text-[12px] font-medium tracking-[0.01em] text-[#2F3F4D] will-change-transform"
       >
         {discover.eyebrow}
       </motion.p>
@@ -47,7 +56,7 @@ export function DiscoverIntro() {
 
       <motion.p
         {...reveal(2)}
-        className="mt-4 max-w-[340px] text-[14px] leading-[1.6] text-ink-slate will-change-transform"
+        className="mt-4 max-w-[340px] text-[14px] leading-[1.6] text-[#2F3F4D] will-change-transform"
       >
         {discover.body}
       </motion.p>
@@ -76,7 +85,7 @@ export function DiscoverIntro() {
               className="relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-navy text-hero-text ring-2 ring-surface-sky shadow-sm transition-colors duration-200 group-hover:bg-brand-navy-hover will-change-transform"
             >
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-45"
+                className="h-4 w-4 transition-transform duration-200 group-hover:rotate-45"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -87,6 +96,6 @@ export function DiscoverIntro() {
           </Link>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

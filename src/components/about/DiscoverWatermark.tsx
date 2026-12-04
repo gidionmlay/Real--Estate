@@ -7,6 +7,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { DISCOVER_MOTION } from "@/lib/motion";
+import { siteConfig } from "@/lib/siteConfig";
 
 type DiscoverWatermarkProps = {
   text: string;
@@ -50,9 +51,9 @@ export function DiscoverWatermark({
     >
       <motion.span
         style={{ y, opacity }}
-        className="block whitespace-nowrap font-semibold leading-[0.85] tracking-[-0.05em] text-surface-white text-[clamp(130px,22vw,370px)] will-change-transform"
+        className="block whitespace-nowrap font-semibold leading-[0.85] tracking-[-0.05em] text-white/38 mix-blend-soft-light text-[clamp(130px,22vw,370px)] will-change-transform"
       >
-        {text}
+        {siteConfig.name}
       </motion.span>
     </div>
   );

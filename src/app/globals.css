@@ -3,7 +3,8 @@
 @theme inline {
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-plus-jakarta-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plus-jakarta-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Brand & surface colors */
   --color-hero-text: #ffffff;
@@ -40,6 +41,15 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
   }
 }
 
@@ -79,4 +89,129 @@
 
 .plots-scroll-area::-webkit-scrollbar-thumb:hover {
   background-color: rgba(15, 30, 46, 0.35);
+}
+
+/* Estate project cards adapt to their own card width, not the viewport. */
+.estate-project-card {
+  container-name: estate-project;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.estate-project-card-inner {
+  min-height: 320px;
+}
+
+.estate-project-image {
+  width: 40%;
+  min-height: 100%;
+}
+
+.estate-project-content {
+  padding: 24px 28px;
+}
+
+.estate-project-price {
+  width: 128px;
+}
+
+@container estate-project (max-width: 559px) {
+  .estate-project-card-inner {
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .estate-project-image {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .estate-project-content {
+    padding: 20px;
+  }
+
+  .estate-project-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .estate-project-quote {
+    width: 100%;
+  }
+}
+
+:root {
+  --discover-wash-top: rgba(220, 233, 242, 0.60);
+  --discover-wash-mid: rgba(220, 233, 242, 0.15);
+  --discover-wash-bottom: rgba(220, 233, 242, 0);
+  --discover-edge-color: var(--color-surface-section);
+}
+
+.discover-light-wash {
+  background: linear-gradient(
+    180deg,
+    var(--discover-wash-top) 0%,
+    var(--discover-wash-mid) 40%,
+    var(--discover-wash-bottom) 100%
+  );
+}
+
+.discover-edge-top,
+.discover-edge-bottom {
+  background: linear-gradient(180deg, var(--discover-edge-color), transparent);
+}
+
+.discover-edge-bottom {
+  transform: rotate(180deg);
+}
+
+.discover-background-image img {
+  object-position: 50% 40%;
+}
+
+.discover-intro-panel {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .discover-intro-panel {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .discover-intro-panel {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .discover-light-wash {
+    background: linear-gradient(
+      180deg,
+      rgba(220, 233, 242, 0.60) 0%,
+      rgba(220, 233, 242, 0.34) 55%,
+      rgba(220, 233, 242, 0.50) 100%
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  .discover-light-wash {
+    background: linear-gradient(
+      180deg,
+      rgba(220, 233, 242, 0.45) 0%,
+      rgba(220, 233, 242, 0.45) 55%,
+      rgba(220, 233, 242, 0.45) 100%
+    );
+  }
+
+  .discover-background-image img {
+    object-position: 50% 50%;
+  }
 }
