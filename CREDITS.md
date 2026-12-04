@@ -46,3 +46,8 @@ Resized to max 1400px and re-encoded as JPEG. Licenses: CC0 / Public domain need
 | `public/images/hero/slide-2.jpg` | Aerial view of farmland in Dhulura.jpg | Robert Myers | CC BY-SA 3.0 au | https://commons.wikimedia.org/wiki/File:Aerial_view_of_farmland_in_Dhulura.jpg |
 | `public/images/hero/slide-3.jpg` | Valabu village farmlands and hills aerial view 04.jpg | Saiphani02 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Valabu_village_farmlands_and_hills_aerial_view_04.jpg |
 | `public/images/discover/bg-desktop.webp`, `public/images/discover/bg-desktop.jpg`, `public/images/discover/bg-mobile.webp`, `public/images/discover/bg-mobile.jpg` | Desktop/mobile crops generated from Valabu village farmlands and hills aerial view 04.jpg | Saiphani02 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Valabu_village_farmlands_and_hills_aerial_view_04.jpg |
+
+## Plot Enquiry Assets
+
+- `public/images/enquiry/bg.webp`, `public/images/enquiry/bg-mobile.webp`: Crops and WebP derivatives of the existing Valabu village farmland assets by Saiphani02. Licensed CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Valabu_village_farmlands_and_hills_aerial_view_04.jpg
+- `public/images/enquiry/panel.webp`: Compressed/resized crop derived from the existing Blackrock villa image by Eric Jones. Licensed CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:Large,_modern_villa_off_the_R172_(Coast_Road)_at_Blackrock_-_geograph.org.uk_-_6045832.jpg

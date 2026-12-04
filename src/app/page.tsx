@@ -7,6 +7,7 @@ import { ProjectSection } from "@/components/project/ProjectSection";
 import { ShowreelSection } from "@/components/showreel/ShowreelSection";
 import { AreasSection } from "@/components/areas/AreasSection";
 import { FaqSection } from "@/components/faq/FaqSection";
+import { EnquirySection } from "@/components/enquiry/EnquirySection";
 import { getPlots } from "@/data/plots";
 
 export default async function HomePage() {
@@ -30,6 +31,7 @@ export default async function HomePage() {
       <AreasSection plots={plots} />
       {/* TODO: Reviews and Brokers sections go here, between Areas and FAQ */}
       <FaqSection />
+      <EnquirySection />
     </main>
   );
 }

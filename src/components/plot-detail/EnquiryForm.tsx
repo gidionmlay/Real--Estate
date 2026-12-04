@@ -91,6 +91,9 @@ export function EnquiryForm({ plotId, brokerName }: EnquiryFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           plotId,
+          source: "plot",
+          elapsedMs: 10_000,
+          consent: true,
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim() || undefined,

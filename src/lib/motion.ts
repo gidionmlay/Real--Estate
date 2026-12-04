@@ -219,3 +219,38 @@ export const FAQ_MOTION = {
   },
 } as const;
 
+/** Motion configuration for the final Plot Enquiry section. */
+export const ENQUIRY_MOTION = {
+  backgroundParallax: {
+    desktopYRange: ["-4%", "4%"] as [string, string],
+  },
+  headerReveal: {
+    initialY: 24,
+    duration: 0.6,
+    ease: MOTION_EASE_OUT,
+  },
+  cardReveal: {
+    initialY: 48,
+    initialScale: 0.98,
+    duration: 0.8,
+    ease: MOTION_EASE_OUT,
+  },
+  fieldReveal: {
+    initialY: 12,
+    duration: 0.35,
+    stagger: 0.06,
+    ease: MOTION_EASE_OUT,
+  },
+  headlineReveal: {
+    initialY: 40,
+    duration: 0.55,
+    stagger: 0.08,
+    ease: MOTION_EASE_OUT,
+  },
+  success: {
+    duration: 0.28,
+    initialScale: 0.96,
+    ease: MOTION_EASE_OUT,
+  },
+} as const;
+
