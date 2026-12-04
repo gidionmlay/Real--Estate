@@ -217,7 +217,7 @@ export function EnquiryCard() {
                     className="mt-0.5 size-4 shrink-0 accent-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                   />
                   <span>
-                    I agree that {siteConfig.name} Real Estate may contact me about my enquiry. See our{" "}
+                    I agree that {siteConfig.name} may contact me about my enquiry. See our{" "}
                     <Link href="/privacy" className="underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">Privacy Policy</Link>.
                   </span>
                 </label>

@@ -254,3 +254,20 @@ export const ENQUIRY_MOTION = {
   },
 } as const;
 
+/**
+ * Motion configuration for the footer.
+ */
+export const FOOTER_MOTION = {
+  columnReveal: {
+    initialY: 24,
+    duration: 0.55,
+    stagger: 0.08,
+    ease: MOTION_EASE_OUT,
+  },
+  wordmarkReveal: {
+    initialYPercent: 40,
+    duration: 0.9,
+    ease: MOTION_EASE_OUT,
+  },
+} as const;
+

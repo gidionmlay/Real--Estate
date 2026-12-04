@@ -1,160 +1,116 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowUpRight, Home, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Home, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { FOOTER_LINKS } from "@/data/footerLinks";
+import { buildTelUrl, buildWhatsAppUrl } from "@/lib/contact";
+import { formatPhoneForDisplay, siteConfig } from "@/lib/siteConfig";
+import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
+import { FooterWordmark } from "@/components/layout/FooterWordmark";
+import { BackToTop } from "@/components/layout/BackToTop";
+import { FooterColumnMotion } from "@/components/layout/FooterColumnMotion";
 
 export function Footer() {
-  const pathname = usePathname();
-
-  // Keep Seller Workspace (/dashboard) clean & app-focused
-  if (pathname.startsWith("/dashboard")) {
-    return null;
-  }
+  const formattedPhone = formatPhoneForDisplay(siteConfig.phone);
+  const whatsappUrl = siteConfig.social.whatsapp
+    ? buildWhatsAppUrl(siteConfig.contact.whatsapp, "Hello Kelly's Real Estate, I'd like help finding a plot.")
+    : "";
 
   return (
-    <footer className="bg-brand-navy text-white border-t border-white/10">
-      <div className="mx-auto w-full max-w-[var(--spacing-container-max)] px-6 pt-14 pb-10 md:px-10">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand column */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-white/12 ring-1 ring-white/20">
-                <Home className="h-4 w-4 text-amber-300" aria-hidden="true" />
+    <footer id="footer" className="relative z-20 -mt-8 rounded-t-[32px] bg-brand-navy text-white">
+      <div className="mx-auto w-full max-w-[var(--spacing-container-max)] px-6 pb-8 pt-20 md:px-10 md:pt-20">
+        <div className="footer-grid grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          <FooterColumnMotion index={0} className="footer-grid-brand lg:col-span-4">
+            <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-flex min-h-11 items-center gap-2.5 rounded-[10px] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-badge-peach">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-white/10 ring-1 ring-white/20">
+                <Home className="h-4 w-4 text-badge-peach" aria-hidden="true" />
               </span>
-              <span className="text-[20px] font-semibold tracking-[-0.03em]">
-                Kelly&apos;s Real Estate
-              </span>
+              <span className="text-[20px] font-semibold tracking-[-0.03em]">{siteConfig.name}</span>
             </Link>
-            <p className="max-w-sm text-[14px] leading-relaxed text-white/70">
-              Verified land plots and master-planned estate projects across Tanzania—complete
-              with satellite boundary mapping, 2D/3D architectural simulation, and instant quotes.
+            <p className="mt-4 max-w-[360px] text-[14px] leading-[1.65] text-white/65">
+              Find the right plot across Tanzania, with clear prices in TZS and brokers you can reach directly.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-[12px] font-medium text-emerald-300 ring-1 ring-white/10">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Surveyed &amp; Title-Verified Parcels</span>
+
+            <div className="mt-5 flex items-center gap-2">
+              {siteConfig.social.x && (
+                <a href={siteConfig.social.x} target="_blank" rel="noopener noreferrer" aria-label="Kelly's Real Estate on X" className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach">X</a>
+              )}
+              {siteConfig.social.instagram && (
+                <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Kelly's Real Estate on Instagram" className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[11px] font-semibold transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach">IG</a>
+              )}
+              {siteConfig.social.youtube && (
+                <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="Kelly's Real Estate on YouTube" className="flex size-10 items-center justify-center rounded-full bg-white/10 text-[11px] font-semibold transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach">YT</a>
+              )}
+              {whatsappUrl && (
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Kelly's Real Estate on WhatsApp" className="flex size-10 items-center justify-center rounded-full bg-white/10 transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach"><MessageCircle className="h-4 w-4" aria-hidden="true" /></a>
+              )}
             </div>
-          </div>
+          </FooterColumnMotion>
 
-          {/* Explore Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-amber-300">
-              Explore
-            </h2>
-            <ul className="space-y-2.5 text-[14px] text-white/78">
-              <li>
-                <Link href="/projects" className="hover:text-white transition-colors">
-                  Estate Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/plots" className="hover:text-white transition-colors">
-                  All Land Plots
-                </Link>
-              </li>
-              <li>
-                <Link href="/plots?listing=sale" className="hover:text-white transition-colors">
-                  Plots for Sale
-                </Link>
-              </li>
-              <li>
-                <Link href="/plots?listing=rent" className="hover:text-white transition-colors">
-                  Commercial Leases
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <FooterColumnMotion index={1} className="footer-grid-newsletter lg:col-span-3">
+            <FooterNewsletter />
+          </FooterColumnMotion>
 
-          {/* Featured Projects & Seller */}
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-amber-300">
-              Featured &amp; Sellers
-            </h2>
-            <ul className="space-y-2.5 text-[14px] text-white/78">
-              <li>
-                <Link
-                  href="/projects/kiseriani-2km-project"
-                  className="hover:text-white transition-colors"
-                >
-                  Kiseriani 2Km Project
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects/kigamboni-coastal-phase-1"
-                  className="hover:text-white transition-colors"
-                >
-                  Kigamboni Coastal Phase 1
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides" className="hover:text-white transition-colors">
-                  Tanzania Land Buying Guide
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/list"
-                  className="inline-flex items-center gap-1 font-medium text-amber-300 hover:text-amber-200 transition-colors"
-                >
-                  Seller &amp; Developer Portal
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <FooterColumnMotion index={2} className="footer-grid-links lg:col-span-4">
+            <div className="grid grid-cols-2 gap-6">
+              {FOOTER_LINKS.map((group) => (
+                <nav key={group.label} aria-label={`Footer ${group.label}`}>
+                  <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/65">{group.label}</h2>
+                  <ul className="mt-4 space-y-2.5">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="group inline-flex min-h-11 items-center text-[14px] text-white/80 underline decoration-transparent underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+          </FooterColumnMotion>
 
-          {/* Direct Contact */}
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-amber-300">
-              Direct Advisory
-            </h2>
-            <ul className="space-y-2.5 text-[13.5px] text-white/78">
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
-                <span>Njiro Road, Arusha &amp; Masaki Peninsula, Dar es Salaam</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
-                <a href="tel:+255754123456" className="hover:text-white">
-                  +255 754 123 456
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
-                <a href="mailto:advisory@kellysrealestate.co.tz" className="hover:text-white">
-                  advisory@kellysrealestate.co.tz
-                </a>
-              </li>
-            </ul>
-
-            <a
-              href="https://wa.me/255754123456?text=Hello%20Kelly's%20Real%20Estate%2C%20I'd%20like%20help%20finding%20a%20surveyed%20plot."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-[13px] font-semibold text-white hover:bg-emerald-500 transition-colors"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Chat on WhatsApp
-            </a>
-          </div>
+          <FooterColumnMotion index={3} className="footer-grid-contact lg:col-span-3">
+            <address className="not-italic">
+              <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/65">Contact</h2>
+              <dl className="mt-4 space-y-3 text-[13.5px]">
+                {siteConfig.phone && (
+                  <div>
+                    <dt className="text-[11.5px] text-white/65">Phone</dt>
+                    <dd className="mt-0.5"><a href={buildTelUrl(siteConfig.phone)} className="inline-flex min-h-11 items-center gap-2 text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach"><Phone className="h-4 w-4" aria-hidden="true" />{formattedPhone}</a></dd>
+                  </div>
+                )}
+                {siteConfig.email && (
+                  <div>
+                    <dt className="text-[11.5px] text-white/65">Email</dt>
+                    <dd className="mt-0.5"><a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center gap-2 break-all text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-badge-peach"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" />{siteConfig.email}</a></dd>
+                  </div>
+                )}
+                {siteConfig.address && (
+                  <div>
+                    <dt className="text-[11.5px] text-white/65">Office</dt>
+                    <dd className="mt-0.5 flex min-h-11 items-center gap-2 text-white/80"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />{siteConfig.address}</dd>
+                  </div>
+                )}
+                {siteConfig.hours && (
+                  <div>
+                    <dt className="text-[11.5px] text-white/65">Hours</dt>
+                    <dd className="mt-0.5 flex min-h-11 items-center text-white/80">{siteConfig.hours}</dd>
+                  </div>
+                )}
+              </dl>
+            </address>
+          </FooterColumnMotion>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {new Date().getFullYear()} Kelly&apos;s Real Estate Tanzania. All rights reserved.
+        <FooterWordmark />
+
+        <div className="mt-2 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center text-[12.5px] text-white/65 md:flex-row md:items-center md:justify-between md:text-left">
+          <p className="md:flex-1">© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <p className="md:flex-1 md:text-center">
+            Listings and boundaries shown are indicative, not an official survey.{siteConfig.isSampleData ? " Sample data." : ""}
           </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/about" className="hover:text-white/85">
-              About Us
-            </Link>
-            <Link href="/guides" className="hover:text-white/85">
-              Due Diligence Guide
-            </Link>
-            <Link href="/contact" className="hover:text-white/85">
-              Contact &amp; Offices
-            </Link>
-          </div>
+          <div className="md:flex md:flex-1 md:justify-end"><BackToTop /></div>
         </div>
       </div>
     </footer>
