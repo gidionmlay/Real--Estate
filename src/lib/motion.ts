@@ -189,3 +189,33 @@ export const ESTATE_PROJECTS_MOTION = {
   priceCountUpDurationMs: 500,
 } as const;
 
+/**
+ * Motion configuration for the FAQ section on the home page.
+ */
+export const FAQ_MOTION = {
+  introReveal: {
+    initialY: 24,
+    duration: 0.1,
+    stagger: 0.1,
+    ease: MOTION_EASE_OUT,
+    viewport: {
+      once: true,
+      amount: 0.25,
+    } as const,
+  },
+  accordionReveal: {
+    initialY: 24,
+    duration: 0.45,
+    stagger: 0.06,
+    ease: MOTION_EASE_OUT,
+  },
+  answer: {
+    duration: 0.3,
+    ease: MOTION_EASE_OUT,
+  },
+  stillAsking: {
+    duration: 0.45,
+    ease: MOTION_EASE_OUT,
+  },
+} as const;
+

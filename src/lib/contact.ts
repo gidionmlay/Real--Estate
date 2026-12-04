@@ -11,10 +11,27 @@ function normalizeWhatsAppNumber(phone: string): string {
 /**
  * Builds a prefilled WhatsApp enquiry URL for a broker and plot.
  */
-export function buildWhatsAppUrl(broker: Broker, plot: Plot): string {
+export function buildWhatsAppUrl(broker: Broker, plot: Plot): string;
+export function buildWhatsAppUrl(phone: string, message: string): string;
+export function buildWhatsAppUrl(
+  brokerOrPhone: Broker | string,
+  plotOrMessage: Plot | string
+): string {
+  if (typeof brokerOrPhone === "string") {
+    return buildWhatsAppMessageUrl(brokerOrPhone, plotOrMessage as string);
+  }
+
+  const broker = brokerOrPhone;
+  const plot = plotOrMessage as Plot;
   const digits = normalizeWhatsAppNumber(broker.whatsapp);
   const price = formatPriceDetail(plot.price, plot.listing);
   const message = `Hello, I'm interested in "${plot.title}" (${plot.area}, ${plot.region}) listed at ${price} on Ardhi. Is it still available?`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+/** Builds a prefilled WhatsApp URL from a configured phone number and message. */
+export function buildWhatsAppMessageUrl(phone: string, message: string): string {
+  const digits = normalizeWhatsAppNumber(phone);
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
