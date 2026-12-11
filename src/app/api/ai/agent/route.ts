@@ -234,7 +234,7 @@ export async function POST(request: Request) {
         )
         .join("\n");
 
-      const systemPrompt = `You are Kelly's Real Estate AI Land & Architecture Advisor for Tanzania & East Africa.
+      const systemPrompt = `You are Demo Website's AI Land & Architecture Advisor for Tanzania & East Africa.
 Reply concisely (3-5 short sentences max) in ${isSwahili ? "Swahili" : "English"}.
 Help the buyer compare suitable plots/projects, explain what architecture fits on their target sqm (e.g. 400 sqm fits a 3-Bed Bungalow, 2-Story Villa, or 4-Unit Rentals; 800 sqm fits an 8-Unit Apartment Block G+2 or Villa + Pool), and invite them to open the 2D/3D Studio or send the shortlist to WhatsApp.
 Top live matches from our database:
@@ -297,7 +297,7 @@ ${contextSummary}`;
   }
 
   const waSummaryLines = [
-    `Hello Kelly's Real Estate! I used the AI Land Advisor regarding: "${rawMessage}"`,
+    `Hello Demo Website! I used the AI Land Advisor regarding: "${rawMessage}"`,
     ...recommendations
       .slice(0, 3)
       .map((r) => `• ${r.title} (${r.sizeLabel} · ${r.priceLabel})`),

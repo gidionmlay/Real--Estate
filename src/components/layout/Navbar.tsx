@@ -133,7 +133,7 @@ export function Navbar({ overlay = false }: NavbarProps) {
               />
             </span>
             <span className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.03em] leading-none">
-              Kelly&apos;s Real Estate
+              Demo Website
             </span>
           </Link>
 

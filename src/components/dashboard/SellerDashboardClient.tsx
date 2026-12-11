@@ -210,7 +210,7 @@ export function SellerDashboardClient({
             >
               <Home className="h-5 w-5 fill-current" />
               <span className="text-[18px] font-semibold tracking-[-0.03em]">
-                Kelly&apos;s Real Estate
+                Demo Website
               </span>
             </Link>
             <span className="hidden sm:inline-block h-5 w-px bg-white/20" />

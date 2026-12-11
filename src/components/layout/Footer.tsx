@@ -23,7 +23,7 @@ export function Footer() {
                 <Home className="h-4 w-4 text-amber-300" aria-hidden="true" />
               </span>
               <span className="text-[20px] font-semibold tracking-[-0.03em]">
-                Kelly&apos;s Real Estate
+                Demo Website
               </span>
             </Link>
             <p className="max-w-sm text-[14px] leading-relaxed text-white/70">
@@ -122,14 +122,14 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
-                <a href="mailto:advisory@kellysrealestate.co.tz" className="hover:text-white">
-                  advisory@kellysrealestate.co.tz
+                <a href="mailto:advisory@demowebsite.co.tz" className="hover:text-white">
+                  advisory@demowebsite.co.tz
                 </a>
               </li>
             </ul>
 
             <a
-              href="https://wa.me/255754123456?text=Hello%20Kelly's%20Real%20Estate%2C%20I'd%20like%20help%20finding%20a%20surveyed%20plot."
+              href="https://wa.me/255754123456?text=Hello%20Demo%20Website%2C%20I'd%20like%20help%20finding%20a%20surveyed%20plot."
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-[13px] font-semibold text-white hover:bg-emerald-500 transition-colors"
@@ -142,7 +142,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} Kelly&apos;s Real Estate Tanzania. All rights reserved.
+            &copy; {new Date().getFullYear()} Demo Website Tanzania. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/about" className="hover:text-white/85">

@@ -47,7 +47,7 @@ export function AgenticAdvisorWidget() {
       role: "assistant",
       text: "Hi! I'm your AI Land & 3D Architecture Advisor (English & Kiswahili). Ask me to sort plots by budget/location, check what fits on 400 or 800 m², or send a shortlist to WhatsApp.",
       whatsappUrl:
-        "https://wa.me/255754123456?text=Hello%20Kelly's%20Real%20Estate%2C%20I'd%20like%20help%20choosing%20a%20plot.",
+        "https://wa.me/255754123456?text=Hello%20Demo%20Website%2C%20I'd%20like%20help%20choosing%20a%20plot.",
     },
   ]);
 

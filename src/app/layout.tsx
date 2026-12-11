@@ -23,9 +23,9 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   // Used to resolve absolute OpenGraph image URLs. Set NEXT_PUBLIC_SITE_URL in production.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Kelly's Real Estate — Find the Right Plot Across Tanzania",
+  title: "Demo Website — Find the Right Plot Across Tanzania",
   description:
-    "Discover verified residential, coastal, and investment plots across Tanzania with Kelly's Real Estate.",
+    "Discover verified residential, coastal, and investment plots across Tanzania with Demo Website.",
 };
 
 export default function RootLayout({

@@ -15,10 +15,10 @@ export type DiscoverAvatar = {
 export const discover = {
   label: "About",
   title: "Discover",
-  watermark: "Kelly's",
+  watermark: "Demo",
   eyebrow: "A clearer way to buy land",
   heading: "We make buying land feel clear",
-  body: "Kelly's Real Estate connects buyers and brokers over land in Tanzania, with prices in TZS and simple next steps. Every drawn boundary and stated area is indicative, not an official survey.",
+  body: "Demo Website connects buyers and brokers over land in Tanzania, with prices in TZS and simple next steps. Every drawn boundary and stated area is indicative, not an official survey.",
   cta: { label: "Browse All Plots", href: "/plots" },
   reviewsHref: "/#reviews",
   building: {
@@ -33,7 +33,7 @@ export const discover = {
     },
     {
       src: "/images/discover/avatar-2.jpg",
-      alt: "Verified Kelly's Real Estate property advisor portrait",
+      alt: "Verified Demo Website property advisor portrait",
       initials: "JN",
     },
     {

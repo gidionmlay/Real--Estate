@@ -4,9 +4,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { EnquiryForm } from "@/components/plot-detail/EnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Site Visits | Kelly's Real Estate",
+  title: "Contact & Site Visits | Demo Website",
   description:
-    "Speak with Kelly's Real Estate land advisors in Arusha and Dar es Salaam or schedule a guided plot inspection.",
+    "Speak with Demo Website land advisors in Arusha and Dar es Salaam or schedule a guided plot inspection.",
 };
 
 export default function ContactPage() {
@@ -86,11 +86,11 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-white/75">
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  advisory@kellysrealestate.co.tz
+                  advisory@demowebsite.co.tz
                 </p>
               </div>
               <a
-                href="https://wa.me/255754123456?text=Hello%20Kelly's%20Real%20Estate%2C%20I'd%20like%20to%20arrange%20a%20plot%20site%20visit."
+                href="https://wa.me/255754123456?text=Hello%20Demo%20Website%2C%20I'd%20like%20to%20arrange%20a%20plot%20site%20visit."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-[13.5px] font-semibold text-white hover:bg-emerald-500 transition-colors"
@@ -111,7 +111,7 @@ export default function ContactPage() {
             </p>
             <EnquiryForm
               plotId="general-advisory"
-              brokerName="Kelly's Advisory Team"
+              brokerName="Demo Advisory Team"
             />
           </div>
         </div>

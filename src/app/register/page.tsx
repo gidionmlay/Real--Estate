@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { SellerAuthForm } from "@/components/auth/SellerAuthForm";
 
 export const metadata: Metadata = {
-  title: "Register Seller Account | Kelly's Real Estate",
+  title: "Register Seller Account | Demo Website",
   description:
     "Register as a verified land seller or developer to create estate projects and area budgets.",
 };

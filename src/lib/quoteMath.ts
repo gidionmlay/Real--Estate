@@ -120,7 +120,7 @@ export function buildProjectQuoteWhatsAppUrl(params: {
 }): string {
   const digits = params.whatsapp.replace(/[^\d]/g, "");
   const lines = [
-    `Hello! I generated a quote on Kelly's Real Estate for *${params.projectName}* (${params.area}, ${params.region}).`,
+    `Hello! I generated a quote on Demo Website for *${params.projectName}* (${params.area}, ${params.region}).`,
     params.plotCode
       ? `• Plot: ${params.plotCode} (${params.sizeSqm.toLocaleString()} sqm)`
       : `• Selected Area: ${params.sizeSqm.toLocaleString()} sqm`,

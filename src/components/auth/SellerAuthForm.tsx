@@ -23,7 +23,7 @@ export function SellerAuthForm({ mode }: SellerAuthFormProps) {
   const isLogin = mode === "login";
 
   function fillDemoCredentials() {
-    setEmail("seller@kellysrealestate.co.tz");
+    setEmail("seller@demowebsite.co.tz");
     setPassword("Password123!");
     setError(null);
   }

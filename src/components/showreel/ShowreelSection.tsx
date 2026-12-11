@@ -125,7 +125,7 @@ export function ShowreelSection() {
                 setVideoMissing(false);
                 setIsPlaying(true);
               }}
-              aria-label="Play Kelly's Real Estate showreel"
+              aria-label="Play Demo Website showreel"
               className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy"
             >
               <motion.div
@@ -134,7 +134,7 @@ export function ShowreelSection() {
               >
                 <Image
                   src={posterSrc}
-                  alt="Golden-hour coastal architectural showcase for Kelly's Real Estate showreel"
+                  alt="Golden-hour coastal architectural showcase for Demo Website showreel"
                   fill
                   sizes="(min-width: 1440px) 1360px, 94vw"
                   onError={() => {

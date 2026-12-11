@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const challenge = searchParams.get("hub.challenge");
 
   const expectedToken =
-    process.env.WHATSAPP_VERIFY_TOKEN || "kellys-whatsapp-verify-2026";
+    process.env.WHATSAPP_VERIFY_TOKEN || "demo-whatsapp-verify-2026";
 
   if (mode === "subscribe" && token === expectedToken && challenge) {
     return new Response(challenge, { status: 200 });
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
     const replyText = [
-      "Welcome to *Kelly's Real Estate*! Here are our top surveyed estate projects:",
+      "Welcome to *Demo Website*! Here are our top surveyed estate projects:",
       ...topLines,
       `Explore interactive 2D/3D views & instant quotes: ${siteUrl}/projects`,
     ].join("\n");

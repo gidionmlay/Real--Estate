@@ -7,13 +7,13 @@ async function main() {
   const passwordHash = await bcrypt.hash("Password123!", 10);
 
   const seller = await prisma.seller.upsert({
-    where: { email: "seller@kellysrealestate.co.tz" },
+    where: { email: "seller@demowebsite.co.tz" },
     update: {},
     create: {
-      email: "seller@kellysrealestate.co.tz",
+      email: "seller@demowebsite.co.tz",
       passwordHash,
-      name: "Kelly Mushi",
-      companyName: "Kelly's Land & Estate Developers",
+      name: "Demo Seller",
+      companyName: "Demo Land & Estate Developers",
       phone: "+255754123456",
       whatsapp: "+255754123456",
       role: "seller",

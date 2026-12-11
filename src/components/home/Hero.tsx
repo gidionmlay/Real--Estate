@@ -25,7 +25,7 @@ export function Hero() {
 
   return (
     <section
-      aria-label="Kelly's Real Estate hero"
+      aria-label="Demo Website hero"
       className="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between"
     >
       {/* Full-bleed crossfading slideshow of plot / open-land backgrounds */}

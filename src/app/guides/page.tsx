@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2, FileCheck, Landmark, Ruler } from "
 import { Navbar } from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
-  title: "Land Buying & Building Guides | Kelly's Real Estate",
+  title: "Land Buying & Building Guides | Demo Website",
   description:
     "Practical guides on verifying Tanzania land titles, understanding 400 vs 800 sqm setbacks, and budgeting your construction.",
 };

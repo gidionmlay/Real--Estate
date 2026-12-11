@@ -4,7 +4,7 @@ import { PlotsSection } from "@/components/plots/PlotsSection";
 import { getPlots } from "@/data/plots";
 
 export const metadata: Metadata = {
-  title: "All Plots in Tanzania — Kelly's Real Estate",
+  title: "All Plots in Tanzania — Demo Website",
   description:
     "Browse and filter verified residential, commercial, agricultural, beachfront, and industrial land plots across Tanzania.",
 };

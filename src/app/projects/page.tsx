@@ -7,7 +7,7 @@ import { getPublishedProjects } from "@/lib/projects";
 import { formatMoney, formatMoneyCompact } from "@/lib/quoteMath";
 
 export const metadata: Metadata = {
-  title: "Land Development Projects | Kelly's Real Estate",
+  title: "Land Development Projects | Demo Website",
   description:
     "Explore surveyed estate land projects with 400 sqm & 800 sqm plots, transparent area budgets, and instant buyer quotes.",
 };

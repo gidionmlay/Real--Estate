@@ -4,9 +4,9 @@ import { ArrowRight, Box, CheckCircle2, Compass, Layers, ShieldCheck } from "luc
 import { Navbar } from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
-  title: "About Us | Kelly's Real Estate",
+  title: "About Us | Demo Website",
   description:
-    "Learn how Kelly's Real Estate combines verified land surveying, satellite boundary mapping, and 2D/3D architectural simulation across Tanzania.",
+    "Learn how Demo Website combines verified land surveying, satellite boundary mapping, and 2D/3D architectural simulation across Tanzania.",
 };
 
 export default function AboutPage() {
@@ -18,7 +18,7 @@ export default function AboutPage() {
       <section className="bg-brand-navy py-16 md:py-24 text-white">
         <div className="mx-auto w-full max-w-[var(--spacing-container-max)] px-6 md:px-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-amber-300">
-            About Kelly&apos;s Real Estate
+            About Demo Website
           </span>
           <h1 className="mt-4 max-w-3xl font-serif text-[38px] sm:text-[52px] lg:text-[60px] leading-[1.05] tracking-[-0.02em]">
             Bringing clarity, geospatial precision &amp; 3D vision to land ownership.

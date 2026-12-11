@@ -4,12 +4,12 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 
-export const SESSION_COOKIE_NAME = "kelly_seller_session";
+export const SESSION_COOKIE_NAME = "demo_seller_session";
 
 function getJwtSecret(): Uint8Array {
   const secret =
     process.env.JWT_SECRET ||
-    "kellys-real-estate-local-dev-jwt-secret-change-in-production-2026";
+    "demo-website-local-dev-jwt-secret-change-in-production-2026";
   return new TextEncoder().encode(secret);
 }
 

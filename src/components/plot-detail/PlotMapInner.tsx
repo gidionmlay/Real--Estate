@@ -63,7 +63,7 @@ const CATEGORY_SHORT: Record<NearbyServiceCategory, string> = {
  */
 function createPrimaryPinIcon(): L.DivIcon {
   return L.divIcon({
-    className: "kelly-primary-map-pin",
+    className: "demo-primary-map-pin",
     html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#0F1E2E;border:3px solid #FBBF24;box-shadow:0 4px 12px rgba(15,30,46,0.45);">
       <div style="width:8px;height:8px;border-radius:9999px;background:#FBBF24;"></div>
     </div>`,
@@ -77,7 +77,7 @@ function createServicePinIcon(category: NearbyServiceCategory): L.DivIcon {
   const bg = CATEGORY_COLORS[category] ?? "#0F1E2E";
   const letter = CATEGORY_SHORT[category] ?? "•";
   return L.divIcon({
-    className: "kelly-service-map-pin",
+    className: "demo-service-map-pin",
     html: `<div style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:${bg};color:#ffffff;font-size:11px;font-weight:700;border:2px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);font-family:system-ui,sans-serif;">${letter}</div>`,
     iconSize: [24, 24],
     iconAnchor: [12, 12],
@@ -87,7 +87,7 @@ function createServicePinIcon(category: NearbyServiceCategory): L.DivIcon {
 
 function createMeasureDotIcon(index: number): L.DivIcon {
   return L.divIcon({
-    className: "kelly-measure-dot",
+    className: "demo-measure-dot",
     html: `<div style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#F59E0B;color:#0F1E2E;font-size:10px;font-weight:800;border:2px solid #0F1E2E;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${index + 1}</div>`,
     iconSize: [20, 20],
     iconAnchor: [10, 10],

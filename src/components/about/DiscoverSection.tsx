@@ -54,7 +54,7 @@ export function DiscoverSection() {
       aria-labelledby="discover-heading"
       className="relative w-full overflow-x-clip bg-surface-sky pt-16 pb-20 md:pt-20 md:pb-28"
     >
-      {/* Background giant "Kelly's" watermark */}
+      {/* Background giant "Demo" watermark */}
       <DiscoverWatermark
         text={discover.watermark}
         scrollYProgress={scrollYProgress}

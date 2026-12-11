@@ -11,7 +11,7 @@ import { formatArea, formatPriceCompact } from "@/lib/format";
 
 function createPricePillIcon(label: string): L.DivIcon {
   return L.divIcon({
-    className: "kelly-catalog-price-pill",
+    className: "demo-catalog-price-pill",
     html: `<div style="display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:9999px;background:#0F1E2E;color:#FFFFFF;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #FBBF24;box-shadow:0 4px 12px rgba(15,30,46,0.38);font-family:system-ui,sans-serif;">${label}</div>`,
     iconSize: [84, 28],
     iconAnchor: [42, 14],

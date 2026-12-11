@@ -29,7 +29,7 @@ type Props = {
 
 function createSellerPin(): L.DivIcon {
   return L.divIcon({
-    className: "kelly-seller-pin",
+    className: "demo-seller-pin",
     html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#0F1E2E;border:3px solid #FBBF24;box-shadow:0 4px 12px rgba(0,0,0,0.4);">
       <div style="width:8px;height:8px;border-radius:9999px;background:#FBBF24;"></div>
     </div>`,

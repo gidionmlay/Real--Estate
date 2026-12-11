@@ -8,7 +8,7 @@ import { getProjectBySlug } from "@/lib/projects";
 import { ProjectQuoteClient } from "@/components/projects/ProjectQuoteClient";
 
 export const metadata: Metadata = {
-  title: "Land Project & Quote | Kelly's Real Estate",
+  title: "Land Project & Quote | Demo Website",
   description:
     "View surveyed plots, select 400 or 800 sqm parcels, and calculate an instant land & build quote.",
 };

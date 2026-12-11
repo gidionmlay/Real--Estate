@@ -6,7 +6,7 @@ import { getSellerProjects, getSellerQuotes } from "@/lib/projects";
 import { SellerDashboardClient } from "@/components/dashboard/SellerDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Seller Dashboard | Kelly's Real Estate",
+  title: "Seller Dashboard | Demo Website",
   description:
     "Manage your surveyed land projects, plot availability, area budgets, and incoming buyer quotes.",
 };
